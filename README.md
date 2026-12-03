@@ -122,7 +122,7 @@ Useful options: `python -m src.train --test-season 2425`, `--refresh` to re-down
 
 Data: [football-data.co.uk](https://www.football-data.co.uk/).
 
-## License
+
 
 ## License
 
