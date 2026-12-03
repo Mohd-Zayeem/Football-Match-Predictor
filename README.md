@@ -10,7 +10,6 @@
 
 Predicts the probability of a **home win, draw or away win** for English Premier League fixtures, using recent team form and Elo ratings, and serves the predictions in an interactive Streamlit app.
 
-> **Live demo:** _add your Streamlit Community Cloud link here_
 >![App screenshot]("C:\Users\Rashid ul Kareem\Desktop\Project\football-match-predictor\docs\App_Screenshot.png")
 
 ## Why this project
