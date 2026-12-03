@@ -50,7 +50,6 @@ Match results and odds come from [football-data.co.uk](https://www.football-data
 | Version control | <img src="https://cdn.simpleicons.org/git/F05032" width="18"> Git & <img src="https://cdn.simpleicons.org/github/181717" width="18"> GitHub | Code hosting and history |
 | Data source | ⚽ football-data.co.uk | Match results and bookmaker odds |
 
-_Run `python -m src.train`, then paste the table from `docs/results.csv` here.
 
 ## 📈 Results
 
