@@ -1,0 +1,6 @@
+Model,Accuracy,Log loss
+Baseline (class frequencies),0.4218,1.0872
+Bookmaker odds (Bet365),0.4907,1.0181
+Logistic Regression,0.4881,1.0297
+Random Forest,0.4721,1.0723
+XGBoost,0.4828,1.0553

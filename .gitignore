@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Jupyter / OS
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw downloaded data (re-created automatically by src/train.py)
+data/raw/*.csv

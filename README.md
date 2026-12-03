@@ -1,0 +1,120 @@
+# Football Match Outcome Predictor
+
+Predicts the probability of a **home win, draw or away win** for English Premier League fixtures, using recent team form and Elo ratings, and serves the predictions in an interactive Streamlit app.
+
+> **Live demo:** _add your Streamlit Community Cloud link here_
+>![App screenshot]("C:\Users\Rashid ul Kareem\Desktop\Project\football-match-predictor\docs\App_Screenshot.png")
+
+## Why this project
+
+Match prediction is a hard, noisy problem, so the focus is on doing the machine-learning process **correctly** rather than chasing a headline accuracy:
+
+- **No data leakage.** Every feature of a match is computed only from matches played *before* it (unit-tested in `tests/test_features.py`).
+- **Time-based validation.** Models train on older seasons and are evaluated on a later, unseen season, never on a random split.
+- **Honest benchmarks.** Results are compared against a class-frequency baseline and against bookmaker odds.
+- **Probability quality, not just accuracy.** Models are ranked by log loss, which rewards well-calibrated probabilities.
+
+## Data
+
+Match results and odds come from [football-data.co.uk](https://www.football-data.co.uk/englandm.php) (Premier League, one CSV per season). Files are downloaded automatically on the first run and cached in `data/raw/`.
+
+## Approach
+
+| Step | Details |
+|---|---|
+| Features | Rolling average of goals scored, goals conceded and points over each team's previous 5 matches (home and away team), plus pre-match Elo ratings and Elo difference |
+| Models | Logistic Regression, Random Forest, XGBoost |
+| Validation | Train on earlier seasons, test on the latest full season held out |
+| Selection | Lowest log loss on the test season; the chosen model is then refit on all seasons for the app |
+| Benchmarks | Class-frequency baseline and Bet365 odds converted to probabilities |
+
+## Results
+
+_Run `python -m src.train`, then paste the table from `docs/results.csv` here._
+
+## Results
+
+Evaluated on a held-out season, with models trained only on earlier seasons.
+
+| Model | Accuracy | Log loss |
+|---|---|---|
+| Baseline (class frequencies) | 0.4218 | 1.0872 |
+| Bookmaker odds (Bet365) | 0.4907 | 1.0181 |
+| Logistic Regression | 0.4881 | 1.0297 |
+| Random Forest | 0.4721 | 1.0723 |
+| XGBoost | 0.4828 | 1.0553 |
+
+Logistic Regression performed best (selected by log loss), improving clearly on the baseline and landing close to bookmaker-implied probabilities. The tree-based models overfit the limited training data. Results come from a single held-out season, so small differences are within noise.
+
+Confusion matrix of the best model: `docs/confusion_matrix.png`
+
+Football outcomes are inherently high-variance, so expect accuracy of roughly 50-55% on three classes. Even bookmaker odds land in that range.
+
+## Project structure
+
+```
+football-match-predictor/
+├── README.md
+├── requirements.txt
+├── data/raw/            # downloaded CSVs (git-ignored)
+├── notebooks/           # exploratory analysis (add your EDA notebook here)
+├── src/
+│   ├── data.py          # download, cache and clean match data
+│   ├── features.py      # leakage-free rolling form + Elo features
+│   ├── train.py         # train, compare, evaluate and save models
+│   └── app.py           # Streamlit app
+├── tests/test_features.py
+├── models/              # saved model + latest team state (created by train.py)
+└── docs/                # results table, confusion matrix, screenshots
+```
+
+## How to run
+
+```bash
+# 1. Clone and set up
+git clone https://github.com/<your-username>/football-match-predictor.git
+cd football-match-predictor
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+# 2. Train (downloads data on first run)
+python -m src.train
+
+# 3. Run the tests
+pytest
+
+# 4. Launch the app
+streamlit run src/app.py
+```
+
+Useful options: `python -m src.train --test-season 2425`, `--refresh` to re-download the CSVs, `--seasons 2122 2223 2324 2425`.
+
+## Deploying on Streamlit Community Cloud
+
+1. Run `python -m src.train` locally and commit `models/best_model.joblib`, `models/team_state.csv` and `docs/results.csv`.
+2. Push the repo to GitHub.
+3. On [share.streamlit.io](https://share.streamlit.io), create a new app, choose your repo, set the main file to `src/app.py`, and deploy.
+
+## Limitations
+
+- No information about injuries, lineups, transfers, managers or schedule congestion.
+- Elo ratings start every team at 1500 and do not reset between seasons, so newly promoted teams start with a neutral rating.
+- Only the Premier League is trained by default (other leagues work via `--league`, e.g. `SP1`).
+- For learning and portfolio use only. This is not betting or financial advice.
+
+## Future improvements
+
+- Shots-on-target and expected-goals features, and home/away-specific form
+- Probability calibration (isotonic or Platt) with a reliability diagram
+- Poisson model for scoreline prediction
+- Walk-forward validation across several seasons
+- Support for more leagues
+
+## Acknowledgements
+
+Data: [football-data.co.uk](https://www.football-data.co.uk/).
+
+## License
+
+MIT, see `LICENSE` (replace `YOUR NAME` with your name).
