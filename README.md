@@ -1,8 +1,10 @@
 # Football Match Outcome Predictor
 
-![Python](https://img.shields.io/badge/PYTHON-...)
-![scikit-learn](https://img.shields.io/badge/SCIKIT--LEARN-...)
-...
+![Python](https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/SCIKIT--LEARN-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![pandas](https://img.shields.io/badge/PANDAS-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Streamlit](https://img.shields.io/badge/STREAMLIT-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBOOST-189FDD?style=for-the-badge)
 [![License: MIT](https://img.shields.io/badge/LICENSE-MIT-green?style=for-the-badge)](LICENSE)
 
 
