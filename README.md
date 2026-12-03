@@ -1,4 +1,5 @@
 # Football Match Outcome Predictor
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Predicts the probability of a **home win, draw or away win** for English Premier League fixtures, using recent team form and Elo ratings, and serves the predictions in an interactive Streamlit app.
 
@@ -117,4 +118,6 @@ Data: [football-data.co.uk](https://www.football-data.co.uk/).
 
 ## License
 
-This project is licensed under the MIT License — see LICENSE for details.
+## License
+
+This project is licensed under the [MIT License](LICENSE).
