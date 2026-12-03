@@ -1,5 +1,10 @@
 # Football Match Outcome Predictor
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+![Python](https://img.shields.io/badge/PYTHON-...)
+![scikit-learn](https://img.shields.io/badge/SCIKIT--LEARN-...)
+...
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-green?style=for-the-badge)](LICENSE)
+
 
 Predicts the probability of a **home win, draw or away win** for English Premier League fixtures, using recent team form and Elo ratings, and serves the predictions in an interactive Streamlit app.
 
