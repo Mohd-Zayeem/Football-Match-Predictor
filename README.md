@@ -30,7 +30,7 @@ Match results and odds come from [football-data.co.uk](https://www.football-data
 
 ## Results
 
-_Run `python -m src.train`, then paste the table from `docs/results.csv` here._
+_Run `python -m src.train`, then paste the table from `docs/results.csv` here.
 
 ## Results
 
@@ -117,4 +117,4 @@ Data: [football-data.co.uk](https://www.football-data.co.uk/).
 
 ## License
 
-MIT, see `LICENSE` (replace `YOUR NAME` with your name).
+This project is licensed under the MIT License — see LICENSE for details.
